@@ -60,6 +60,12 @@
       border-radius: 999px; padding: 12px 22px; text-decoration: none; box-shadow: var(--shadow);
     }
     .enter-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .personal-link {
+      position: fixed; right: 18px; bottom: 18px; z-index: 20;
+      display: inline-block; background: var(--primary); color: #fff;
+      border-radius: 999px; padding: 12px 22px; text-decoration: none; box-shadow: var(--shadow);
+    }
+    .personal-link:hover { background: var(--primary-soft); color: var(--primary); }
     .ghost-btn {
       display: inline-block; border: 1px solid var(--border); background: var(--card); color: var(--text);
       border-radius: 999px; padding: 12px 22px; text-decoration: none;
@@ -95,10 +101,6 @@
     <p class="date-line" id="lunarLine"></p>
     <p class="date-line" id="holidayLine"></p>
 
-    <div class="actions">
-      <a class="enter-btn" href="personal-site/">进入个人网站</a>
-    </div>
-
     <div class="grid">
       <section class="card">
         <h2>纯静态页面</h2>
@@ -114,6 +116,8 @@
       </section>
     </div>
   </main>
+
+  <a class="personal-link" href="personal-site/">进入个人网站</a>
 
   <footer>
     纯静态页面 · 无后端 · 无数据库 · 不收集访客数据
