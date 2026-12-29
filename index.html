@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的主页</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --border: #e5e7eb;
+    }
+    [data-theme="dark"] {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --primary: #60a5fa;
+      --border: #374151;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    button, .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 14px;
+    }
+    button.active, .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    .clock { font-size: 22px; font-weight: 600; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat { color: var(--muted); font-size: 14px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    .hidden { display: none; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>你好，我是 <span id="name">用户名</span></h1>
+        <p class="sub">这是一个托管在 GitHub Pages 的静态主页，页面交互由浏览器端 JavaScript 完成。</p>
+      </div>
+      <button id="themeBtn" type="button">切换深色</button>
+    </header>
+
+    <nav>
+      <button class="btn active" data-view="home" type="button">首页</button>
+      <button class="btn" data-view="projects" type="button">项目</button>
+      <button class="btn" data-view="about" type="button">关于</button>
+    </nav>
+
+    <section id="view-home" class="card">
+      <div class="clock" id="clock">--:--:--</div>
+      <p class="stat">本机浏览计数（只存在你的浏览器 localStorage，不是服务器统计）：<b id="counter">0</b></p>
+      <div class="grid" style="margin-top:16px">
+        <div class="stat">上传速度 / 后端程序</div>
+        <div>GitHub Pages 不提供，这里只做静态展示。</div>
+      </div>
+    </section>
+
+    <section id="view-projects" class="card hidden">
+      <h2>项目 / 下载列表</h2>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">示例文件 A</a></li>
+        <li><a href="#" target="_blank" rel="noopener">示例文件 B</a></li>
+        <li><a href="#" target="_blank" rel="noopener">示例文件 C</a></li>
+      </ul>
+      <p class="stat">把链接换成你仓库 Release 或第三方存储里的文件地址即可。</p>
+    </section>
+
+    <section id="view-about" class="card hidden">
+      <h2>关于</h2>
+      <p>这里写一段自我介绍：喜欢的方向、在用的设备、想做的作品。</p>
+      <p class="stat">提示：修改 `index.html` 后重新提交 commit，页面会自动更新。</p>
+    </section>
+
+    <footer>
+      静态页面 · 无后端 · 无数据库 · 访问者浏览器执行 JS
+    </footer>
+  </div>
+
+  <script>
+    // ===== 可编辑：替换成自己的信息 =====
+    document.getElementById('name').textContent = '你的名字';
+
+    // 标签切换
+    const buttons = document.querySelectorAll('nav .btn');
+    const views = { home: 'view-home', projects: 'view-projects', about: 'view-about' };
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.values(views).forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(views[btn.dataset.view]).classList.remove('hidden');
+      });
+    });
+
+    // 实时时钟
+    function tick() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('zh-CN');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // 浏览器端计数（localStorage）
+    const key = 'gh-pages-visits';
+    const visits = Number(localStorage.getItem(key) || '0') + 1;
+    localStorage.setItem(key, String(visits));
+    document.getElementById('counter').textContent = visits;
+
+    // 深色模式
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      document.documentElement.dataset.theme = dark ? '' : 'dark';
+      themeBtn.textContent = dark ? '切换深色' : '切换浅色';
+    });
+  </script>
+</body>
+</html>
