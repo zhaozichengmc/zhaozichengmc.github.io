@@ -139,6 +139,7 @@
       <button data-hash="/files" type="button">网盘与加速</button>
       <button data-hash="/notes" type="button">学习笔记</button>
       <button data-hash="/projects" type="button">项目归档</button>
+      <button data-hash="/sites" type="button">历史网站</button>
       <button data-hash="/links" type="button">链接</button>
     </nav>
 
@@ -159,7 +160,7 @@
 
       <div class="stat-row">
         <div class="stat"><b>2</b><span>台主要设备</span></div>
-        <div class="stat"><b>9</b><span>个站内视图</span></div>
+        <div class="stat"><b>10</b><span>个站内视图</span></div>
         <div class="stat"><b>0</b><span>后端服务</span></div>
         <div class="stat"><b id="visitCount">0</b><span>本机浏览次数</span></div>
       </div>
@@ -179,6 +180,11 @@
           <h3>学习笔记</h3>
           <p>语文、数学、英语、道法、生物等科目内容占位，后续可以持续补充错题和作文。</p>
           <a href="#/notes">查看笔记 →</a>
+        </div>
+        <div class="card">
+          <h3>历史网站</h3>
+          <p>本会话核验过的 GitHub、钛盘、工具下载、MC、镜像源与视频站点，按使用程度分类记录。</p>
+          <a href="#/sites">查看清单 →</a>
         </div>
       </div>
     </section>
@@ -391,6 +397,113 @@
       </div>
     </section>
 
+    <!-- ===== 历史网站 ===== -->
+    <section class="view" id="view-sites">
+      <h2 class="section-title">历史网站</h2>
+      <p class="note">以下只整理本会话轨迹中出现过、且有工具访问/下载/登录操作，或本人贴出链接、命令的网站；设备浏览器完整历史、收藏夹和下载记录不在可核验范围。原始 Markdown 清单：<a href="sites-history.md" target="_blank" rel="noopener">sites-history.md</a>。</p>
+
+      <h3 style="margin:22px 0 10px">GitHub 生态</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com" target="_blank" rel="noopener">github.com</a></td><td>登录、密码重置、个人仓库、浏览他人仓库与搜索</td><td>已浏览器操作</td></tr>
+          <tr><td><a href="https://api.github.com" target="_blank" rel="noopener">api.github.com</a></td><td>仓库信息查询、仓库搜索、Pages 构建状态</td><td>已 API 调用</td></tr>
+          <tr><td><a href="https://docs.github.com" target="_blank" rel="noopener">docs.github.com</a></td><td>GitHub Pages 官方文档</td><td>已抓取</td></tr>
+          <tr><td><a href="https://raw.githubusercontent.com" target="_blank" rel="noopener">raw.githubusercontent.com</a></td><td>读取 termux/proot-distro 配置</td><td>已抓取</td></tr>
+          <tr><td><a href="https://www.githubstatus.com" target="_blank" rel="noopener">githubstatus.com</a></td><td>GitHub 状态页</td><td>已抓取</td></tr>
+          <tr><td><a href="https://zhaozichengmc.github.io" target="_blank" rel="noopener">zhaozichengmc.github.io</a></td><td>自己的 GitHub Pages 个人主页</td><td>已上线</td></tr>
+          <tr><td><a href="https://web.archive.org" target="_blank" rel="noopener">web.archive.org</a></td><td>查阅 GitHub New 页面存档</td><td>已抓取</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">钛盘 / TMPLINK（网盘与千星计划）</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.ttttt.link" target="_blank" rel="noopener">ttttt.link</a></td><td>官网、登录后台、文件页、CLI 授权、加速/直链/MCP 设置页</td><td>已浏览器操作 + 命令调用</td></tr>
+          <tr><td><a href="https://ca-v2.cntmp.link" target="_blank" rel="noopener">ca-v2.cntmp.link</a></td><td>工具箱 RAR 文件下载直链</td><td>命令下载</td></tr>
+          <tr><td><a href="https://public.5t-cdn.com" target="_blank" rel="noopener">public.5t-cdn.com</a></td><td>安装脚本、CLI 二进制、SHA-256、Windows 客户端、Docker 镜像清单</td><td>命令抓取与核验</td></tr>
+          <tr><td><a href="https://tmp-api.vx-cdn.com" target="_blank" rel="noopener">tmp-api.vx-cdn.com</a></td><td>直链 API / Streamable HTTP MCP 端点</td><td>命令调用</td></tr>
+          <tr><td><a href="https://tmp-cli.vx-cdn.com" target="_blank" rel="noopener">tmp-cli.vx-cdn.com</a></td><td>CLI 下载页</td><td>已抓取</td></tr>
+          <tr><td><a href="https://www.tfile.app" target="_blank" rel="noopener">tfile.app</a></td><td>Docker 镜像使用页面</td><td>已抓取</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">邮箱与云服务 API</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://outlook.live.com" target="_blank" rel="noopener">outlook.live.com</a></td><td>微软邮箱收件（SourceForge 下载邮件）</td><td>贴出邮件链接</td></tr>
+          <tr><td><a href="https://console.volcengine.com" target="_blank" rel="noopener">console.volcengine.com</a></td><td>火山方舟 API Key 控制台链接</td><td>贴出链接</td></tr>
+          <tr><td><a href="https://docs.volcengine.com" target="_blank" rel="noopener">docs.volcengine.com</a></td><td>方舟 API Key 管理文档</td><td>检索材料出现</td></tr>
+          <tr><td><a href="https://ark.cn-beijing.volces.com" target="_blank" rel="noopener">ark.cn-beijing.volces.com</a></td><td>方舟 OpenAPI 基址（配置说明用）</td><td>对话材料出现</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">硬件工具与下载站</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://crystalmark.info" target="_blank" rel="noopener">crystalmark.info</a></td><td>CrystalDiskInfo 官网、下载页与产品跳转</td><td>已浏览器操作 + 抓取</td></tr>
+          <tr><td><a href="https://sourceforge.net" target="_blank" rel="noopener">sourceforge.net</a></td><td>CrystalDiskInfo 9.9.6 项目文件页与邮件下载链接</td><td>已浏览器操作 + 抓取</td></tr>
+          <tr><td><a href="https://downloads.sourceforge.net" target="_blank" rel="noopener">downloads.sourceforge.net</a></td><td>CrystalDiskInfo exe/zip 下载直链</td><td>命令下载</td></tr>
+          <tr><td><a href="https://7-zip.org" target="_blank" rel="noopener">7-zip.org</a></td><td>7-Zip Linux 各架构压缩包链接</td><td>贴出链接</td></tr>
+          <tr><td><a href="https://tbtool.cn" target="_blank" rel="noopener">tbtool.cn</a></td><td>图吧工具箱官网及下载页</td><td>已抓取</td></tr>
+          <tr><td><a href="https://tualatin.club" target="_blank" rel="noopener">tualatin.club</a> / <a href="https://apac.tualatin.club" target="_blank" rel="noopener">apac.tualatin.club</a></td><td>图吧工具箱相关站点与 exe 直链</td><td>命令访问/下载</td></tr>
+          <tr><td>gzi-download.weiyun.com</td><td>微云存储的图吧工具箱 exe 直链</td><td>命令下载</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">Minecraft 相关</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.mcmod.cn" target="_blank" rel="noopener">mcmod.cn</a></td><td>整合包页面查询</td><td>已抓取</td></tr>
+          <tr><td><a href="https://modrinth.com" target="_blank" rel="noopener">modrinth.com</a></td><td>检索模组</td><td>已抓取</td></tr>
+          <tr><td><a href="https://www.curseforge.com" target="_blank" rel="noopener">curseforge.com</a></td><td>检索模组</td><td>已抓取</td></tr>
+          <tr><td><a href="https://patch.ali213.net" target="_blank" rel="noopener">patch.ali213.net</a></td><td>游侠补丁页</td><td>已抓取</td></tr>
+          <tr><td>GitHub API 仓库</td><td>HMCL、PCL2-CE、PrismLauncher 等启动器仓库信息查询</td><td>已 API 调用</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">系统镜像与包源</h3>
+      <div class="grid">
+        <div class="card"><h3>Ubuntu / Debian</h3><ul><li>ports.ubuntu.com</li><li>archive.ubuntu.com</li><li>cdimage.ubuntu.com</li><li>ftp.debian.org</li></ul></div>
+        <div class="card"><h3>国内镜像</h3><ul><li>mirrors.ustc.edu.cn</li><li>mirrors.aliyun.com</li><li>mirror.sysu.edu.cn</li><li>ISCAS、SAU、SDU、CERNET、CQUPT、SUSTech 等 Termux 镜像</li></ul></div>
+      </div>
+
+      <h3 style="margin:22px 0 10px">视频与社区</h3>
+      <table>
+        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
+        <tbody>
+          <tr><td>iesdouyin.com / douyin.com</td><td>抖音分享视频页面</td><td>已抓取/命令访问</td></tr>
+          <tr><td>v26-web.douyinvod.com</td><td>抖音视频 MP4 CDN 直链</td><td>命令下载</td></tr>
+          <tr><td><a href="https://m.bilibili.com" target="_blank" rel="noopener">m.bilibili.com</a></td><td>B 站视频页面</td><td>已抓取</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:22px 0 10px">本机 / 本地服务地址</h3>
+      <p class="note">127.0.0.1:11434（Ollama）；127.0.0.1:8000 / :1234 / :3080 / :8081；localhost:8080 / :8081；127.0.0.1:8118；httpbin.org POST 测试。这些不是公网网站。</p>
+
+      <h3 style="margin:22px 0 10px">贴过链接或提到的网盘 / 搜索入口</h3>
+      <table>
+        <thead><tr><th>域名</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>pan.baidu.com</td><td>百度网盘分享链接；下载限速约 80 KB/s</td></tr>
+          <tr><td>pan.quark.cn</td><td>夸克网盘分享链接</td></tr>
+          <tr><td>pan.xunlei.com</td><td>迅雷网盘分享链接</td></tr>
+          <tr><td>pan.guangyapan.com</td><td>广网盘分享链接</td></tr>
+          <tr><td>bing.com / baidu.com</td><td>搜索与 ping 延迟对比</td></tr>
+          <tr><td>tmp.link</td><td>钛盘旧域名/国内加速版称呼；与当前 tttttt.link 的对应关系未实测</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>检索中出现、未确认本人使用（第三方下载站 / 博客 / 论坛 / 电商等）</summary>
+        <p>联想、惠普支持子站；HWiNFO、AIDA64、TechPowerUp 等工具站；DeepSeek/本地部署博客；V2EX、NGA、卡饭、Chiphell、CSDN、掘金、SegmentFault 等论坛；1688、京东、Walmart、Newegg 等电商站；以及多个自部署临时文件分享项目，仅出现在搜索结果中，未确认本人登录或下载。</p>
+      </details>
+    </section>
+
     <!-- ===== 链接 ===== -->
     <section class="view" id="view-links">
       <h2 class="section-title">链接与联系</h2>
@@ -426,6 +539,7 @@
       '/files': 'view-files',
       '/notes': 'view-notes',
       '/projects': 'view-projects',
+      '/sites': 'view-sites',
       '/links': 'view-links'
     };
     const navButtons = document.querySelectorAll('#nav button');
