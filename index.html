@@ -85,6 +85,27 @@
       padding: 14px; text-align: center; color: var(--muted); font-size: 13px;
       background: linear-gradient(to top, var(--bg) 30%, transparent);
     }
+    .tools-section { width: 100%; margin-top: 36px; }
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .tool-tab { cursor: pointer; }
+    .tool-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+    .calc-display { font-size: clamp(22px, 5vw, 30px); text-align: right; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; min-height: 64px; overflow-x: auto; white-space: nowrap; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .calc-grid button { padding: 14px 8px; font-size: 18px; border-radius: 14px; }
+    .calc-grid .op { background: var(--primary-soft); color: var(--primary); }
+    .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .cal-head h2 { font-size: 18px; margin: 0; }
+    .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-week span { color: var(--muted); font-size: 13px; padding: 6px 0; }
+    .cal-day { padding: 10px 4px; border-radius: 10px; color: var(--muted); }
+    .cal-day.today { background: var(--primary); color: #fff; font-weight: 700; }
+    .timer-display { font-size: clamp(28px, 7vw, 38px); text-align: center; font-variant-numeric: tabular-nums; margin: 12px 0; }
+    .timer-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .inputs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; color: var(--muted); }
+    .inputs input { width: 72px; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; padding: 8px; font: inherit; text-align: center; }
+    .msg { text-align: center; color: var(--muted); margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -115,6 +136,82 @@
         <p>后续可以在不改动后端的前提下，新增静态页面、说明卡片或其他跳转入口。</p>
       </section>
     </div>
+
+    <section class="tools-section" aria-label="本地工具">
+      <div class="tool-tabs">
+        <button type="button" class="tool-tab active" data-tool="calc">计算器</button>
+        <button type="button" class="tool-tab" data-tool="calendar">日历</button>
+        <button type="button" class="tool-tab" data-tool="stopwatch">秒表</button>
+        <button type="button" class="tool-tab" data-tool="countdown">倒计时</button>
+      </div>
+
+      <div class="tool-panel active" id="panel-calc">
+        <div class="card">
+          <div class="calc-display" id="calcDisplay">0</div>
+          <div class="calc-grid" id="calcGrid">
+            <button type="button" data-key="C">C</button>
+            <button type="button" data-key="back">⌫</button>
+            <button type="button" class="op" data-key="%">%</button>
+            <button type="button" class="op" data-key="/">÷</button>
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" class="op" data-key="*">×</button>
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" class="op" data-key="-">−</button>
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" class="op" data-key="+">＋</button>
+            <button type="button" data-key="0">0</button>
+            <button type="button" data-key=".">.</button>
+            <button type="button" data-key="=">=</button>
+            <button type="button" class="op" data-key="(">(</button>
+            <button type="button" class="op" data-key=")">)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="panel-calendar">
+        <div class="card">
+          <div class="cal-head">
+            <button type="button" id="calPrev">‹</button>
+            <h2 id="calTitle"></h2>
+            <button type="button" id="calNext">›</button>
+          </div>
+          <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="cal-grid" id="calBody"></div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="panel-stopwatch">
+        <div class="card">
+          <div class="timer-display" id="swTime">00:00.00</div>
+          <div class="timer-controls">
+            <button type="button" id="swToggle">开始</button>
+            <button type="button" id="swReset">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="panel-countdown">
+        <div class="card">
+          <div class="inputs">
+            <label>时 <input id="cdHours" type="number" min="0" max="99" value="0"></label>
+            <label>分 <input id="cdMinutes" type="number" min="0" max="59" value="1"></label>
+            <label>秒 <input id="cdSeconds" type="number" min="0" max="59" value="0"></label>
+          </div>
+          <div class="timer-display" id="cdTime">00:01:00</div>
+          <div class="timer-controls">
+            <button type="button" id="cdToggle">开始 / 暂停</button>
+            <button type="button" id="cdReset">重置</button>
+          </div>
+          <p class="msg" id="cdMsg"></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <a class="personal-link" href="personal-site/">进入个人网站</a>
@@ -232,6 +329,156 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    // ===== 本地工具：切换标签 =====
+    const toolTabs = document.querySelectorAll('.tool-tab');
+    toolTabs.forEach(btn => btn.addEventListener('click', () => {
+      toolTabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`panel-${btn.dataset.tool}`).classList.add('active');
+    }));
+
+    // ===== 计算器 =====
+    const calcDisplay = document.getElementById('calcDisplay');
+    const calcGrid = document.getElementById('calcGrid');
+    let calcExpr = '';
+    function renderCalc() { calcDisplay.textContent = calcExpr || '0'; }
+    function calcEvaluate() {
+      if (!/^[0-9+\-*/(). %]+$/.test(calcExpr)) { calcExpr = '错误'; renderCalc(); return; }
+      try {
+        const value = Function(`"use strict"; return (${calcExpr})`)();
+        calcExpr = Number.isFinite(value) ? String(Math.round(value * 1e12) / 1e12) : '错误';
+      } catch { calcExpr = '错误'; }
+      renderCalc();
+    }
+    calcGrid.addEventListener('click', event => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      const key = btn.dataset.key;
+      if (key === '=') calcEvaluate();
+      else if (key === 'C') calcExpr = '';
+      else if (key === 'back') calcExpr = calcExpr.slice(0, -1);
+      else calcExpr += key;
+      renderCalc();
+    });
+
+    // ===== 月历 =====
+    let calView = new Date();
+    const calTitle = document.getElementById('calTitle');
+    const calBody = document.getElementById('calBody');
+    function renderCalendar() {
+      const year = calView.getFullYear();
+      const month = calView.getMonth();
+      const today = new Date();
+      calTitle.textContent = `${year}年${month + 1}月`;
+      calBody.innerHTML = '';
+      const firstWeek = new Date(year, month, 1).getDay();
+      const days = new Date(year, month + 1, 0).getDate();
+      for (let i = 0; i < firstWeek; i += 1) calBody.appendChild(document.createElement('span'));
+      for (let day = 1; day <= days; day += 1) {
+        const cell = document.createElement('span');
+        cell.className = 'cal-day';
+        cell.textContent = day;
+        if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) cell.classList.add('today');
+        calBody.appendChild(cell);
+      }
+    }
+    document.getElementById('calPrev').addEventListener('click', () => { calView.setMonth(calView.getMonth() - 1); renderCalendar(); });
+    document.getElementById('calNext').addEventListener('click', () => { calView.setMonth(calView.getMonth() + 1); renderCalendar(); });
+    renderCalendar();
+
+    // ===== 秒表 =====
+    let swStart = 0;
+    let swElapsed = 0;
+    let swTimer = null;
+    const swTime = document.getElementById('swTime');
+    const swToggle = document.getElementById('swToggle');
+    const swReset = document.getElementById('swReset');
+    function formatStopwatch(ms) {
+      const m = Math.floor(ms / 60000);
+      const s = Math.floor((ms % 60000) / 1000);
+      const cs = Math.floor((ms % 1000) / 10);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+    }
+    function renderStopwatch() { swTime.textContent = formatStopwatch(swElapsed); }
+    swToggle.addEventListener('click', () => {
+      if (swTimer) {
+        clearInterval(swTimer);
+        swTimer = null;
+        swToggle.textContent = '继续';
+      } else {
+        swStart = Date.now() - swElapsed;
+        swTimer = setInterval(() => { swElapsed = Date.now() - swStart; renderStopwatch(); }, 10);
+        swToggle.textContent = '暂停';
+      }
+    });
+    swReset.addEventListener('click', () => {
+      clearInterval(swTimer);
+      swTimer = null;
+      swElapsed = 0;
+      swToggle.textContent = '开始';
+      renderStopwatch();
+    });
+
+    // ===== 倒计时 =====
+    let cdEnd = 0;
+    let cdRemaining = 0;
+    let cdTimer = null;
+    const cdTime = document.getElementById('cdTime');
+    const cdMsg = document.getElementById('cdMsg');
+    const cdToggle = document.getElementById('cdToggle');
+    const cdReset = document.getElementById('cdReset');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+    function formatCountdown(ms) {
+      const total = Math.max(0, Math.ceil(ms / 1000));
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function renderCountdown() { cdTime.textContent = formatCountdown(cdRemaining); }
+    function readCountdownInput() {
+      const h = Number(cdHours.value) || 0;
+      const m = Number(cdMinutes.value) || 0;
+      const s = Number(cdSeconds.value) || 0;
+      return h * 3600000 + m * 60000 + s * 1000;
+    }
+    cdToggle.addEventListener('click', () => {
+      if (cdTimer) {
+        cdRemaining = Math.max(0, cdEnd - Date.now());
+        clearInterval(cdTimer);
+        cdTimer = null;
+        cdToggle.textContent = '继续';
+        return;
+      }
+      if (cdRemaining <= 0) cdRemaining = readCountdownInput();
+      if (cdRemaining <= 0) { cdMsg.textContent = '请先设置大于 0 的时间'; return; }
+      cdEnd = Date.now() + cdRemaining;
+      cdMsg.textContent = '';
+      cdTimer = setInterval(() => {
+        cdRemaining = Math.max(0, cdEnd - Date.now());
+        renderCountdown();
+        if (cdRemaining <= 0) {
+          clearInterval(cdTimer);
+          cdTimer = null;
+          cdToggle.textContent = '开始 / 暂停';
+          cdMsg.textContent = '时间到！';
+        }
+      }, 200);
+      cdToggle.textContent = '暂停';
+    });
+    cdReset.addEventListener('click', () => {
+      clearInterval(cdTimer);
+      cdTimer = null;
+      cdRemaining = 0;
+      cdToggle.textContent = '开始 / 暂停';
+      cdMsg.textContent = '';
+      renderCountdown();
+    });
+    renderCountdown();
 
     const visitKey = 'gh-home-visits';
     const visits = Number(localStorage.getItem(visitKey) || '0') + 1;
