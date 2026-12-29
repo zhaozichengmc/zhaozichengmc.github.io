@@ -389,6 +389,7 @@
     renderCalendar();
 
     // ===== 秒表 =====
+    let swBase = 0;
     let swStart = 0;
     let swElapsed = 0;
     let swTimer = null;
@@ -396,26 +397,34 @@
     const swToggle = document.getElementById('swToggle');
     const swReset = document.getElementById('swReset');
     function formatStopwatch(ms) {
-      const m = Math.floor(ms / 60000);
-      const s = Math.floor((ms % 60000) / 1000);
-      const cs = Math.floor((ms % 1000) / 10);
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+      const total = Math.max(0, ms);
+      const m = Math.floor(total / 60000);
+      const s = Math.floor((total % 60000) / 1000);
+      const milli = Math.floor(total % 1000);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(milli).padStart(3, '0')}`;
     }
     function renderStopwatch() { swTime.textContent = formatStopwatch(swElapsed); }
+    function stopwatchTick() {
+      swElapsed = swBase + (performance.now() - swStart);
+      renderStopwatch();
+    }
     swToggle.addEventListener('click', () => {
       if (swTimer) {
+        swElapsed = swBase + (performance.now() - swStart);
         clearInterval(swTimer);
         swTimer = null;
         swToggle.textContent = '继续';
-      } else {
-        swStart = Date.now() - swElapsed;
-        swTimer = setInterval(() => { swElapsed = Date.now() - swStart; renderStopwatch(); }, 10);
-        swToggle.textContent = '暂停';
+        return;
       }
+      swBase = swElapsed;
+      swStart = performance.now();
+      swTimer = setInterval(stopwatchTick, 33);
+      swToggle.textContent = '暂停';
     });
     swReset.addEventListener('click', () => {
       clearInterval(swTimer);
       swTimer = null;
+      swBase = 0;
       swElapsed = 0;
       swToggle.textContent = '开始';
       renderStopwatch();
