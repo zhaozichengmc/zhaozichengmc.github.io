@@ -3,25 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zhaozichengmc · 个人主页</title>
+  <title>主页</title>
   <style>
     :root {
       --bg: #f4f6fb;
       --card: #ffffff;
-      --soft: #eef2f9;
       --text: #172033;
       --muted: #64748b;
       --primary: #2563eb;
       --primary-soft: #dbeafe;
       --border: #e2e8f0;
-      --green: #059669;
-      --orange: #d97706;
       --shadow: 0 10px 30px rgba(15, 23, 42, .08);
     }
     [data-theme="dark"] {
       --bg: #0b1120;
       --card: #151e30;
-      --soft: #1e293b;
       --text: #e5edf7;
       --muted: #93a4ba;
       --primary: #60a5fa;
@@ -32,554 +28,55 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
     }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 72px; }
-
-    header.top {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 18px 0;
+    main {
+      text-align: center;
+      padding: 24px;
     }
-    .brand h1 { font-size: 22px; margin: 0; }
-    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-    .clock-pill {
-      border: 1px solid var(--border); background: var(--card); border-radius: 999px;
-      padding: 7px 13px; color: var(--muted); font-size: 14px;
+    h1 { font-size: clamp(40px, 9vw, 64px); margin: 0 0 14px; }
+    p { color: var(--muted); margin: 0 0 28px; }
+    .enter-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 22px;
+      text-decoration: none;
+      box-shadow: var(--shadow);
     }
-
-    nav.nav {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-    nav.nav button {
+    .enter-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .top-actions { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; }
+    button {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 8px 13px; border-radius: 11px; cursor: pointer; font-size: 14px;
+      border-radius: 11px; padding: 8px 13px; cursor: pointer; font: inherit;
     }
-    nav.nav button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    .hero {
-      margin: 22px 0; padding: 30px; border-radius: 24px;
-      background: linear-gradient(135deg, var(--primary-soft), var(--card));
-      border: 1px solid var(--border); box-shadow: var(--shadow);
-    }
-    .hero h2 { font-size: 32px; margin: 0 0 10px; }
-    .hero p { color: var(--muted); margin: 0 0 16px; max-width: 680px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: var(--soft); border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 11px; font-size: 13px; color: var(--muted);
-    }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; box-shadow: var(--shadow);
-    }
-    .card h3 { margin: 0 0 10px; font-size: 18px; }
-    .card p, .card li { color: var(--muted); }
-    .card ul { margin: 8px 0 0; padding-left: 18px; }
-    .section-title { margin: 34px 0 16px; font-size: 24px; }
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .stat b { display: block; font-size: 26px; color: var(--primary); }
-    .stat span { color: var(--muted); font-size: 13px; }
-
-    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; font-size: 13px; }
-    td { color: var(--muted); }
-
-    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12px; }
-    .green { background: #ecfdf5; color: var(--green); }
-    .orange { background: #fffbeb; color: var(--orange); }
-    .blue { background: var(--primary-soft); color: var(--primary); }
-    [data-theme="dark"] .green { background: #064e3b; }
-    [data-theme="dark"] .orange { background: #7c2d12; }
-    [data-theme="dark"] .blue { background: var(--primary-soft); }
-
-    details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
-    details summary { cursor: pointer; font-weight: 600; }
-    details p { color: var(--muted); margin: 10px 0 0; }
-
-    .note { border-left: 3px solid var(--primary); padding-left: 14px; color: var(--muted); }
-    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    button { font: inherit; }
-
-    .home-hello { min-height: 30vh; display: flex; flex-direction: column; justify-content: center; text-align: center; }
-    .home-hello h2 { font-size: clamp(36px, 8vw, 56px); margin: 0 0 12px; }
-    .home-hello p { color: var(--muted); max-width: 520px; margin: 0 auto; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand">
-        <h1>zhaozichengmc · 个人主页</h1>
-        <p>静态网页 · 浏览器端 JavaScript · 无后端 · 无数据库</p>
-      </div>
-      <div class="top-actions">
-        <span class="clock-pill" id="clock">--:--:--</span>
-        <button id="themeBtn" type="button">切换深色</button>
-      </div>
-    </header>
-
-    <nav class="nav" id="nav">
-      <button data-hash="/home" type="button">首页</button>
-      <button data-hash="/about" type="button">关于我</button>
-      <button data-hash="/devices" type="button">设备清单</button>
-      <button data-hash="/tech" type="button">技术实验</button>
-      <button data-hash="/mc" type="button">Minecraft</button>
-      <button data-hash="/files" type="button">网盘与加速</button>
-      <button data-hash="/notes" type="button">学习笔记</button>
-      <button data-hash="/projects" type="button">项目归档</button>
-      <button data-hash="/sites" type="button">历史网站</button>
-      <button data-hash="/links" type="button">链接</button>
-    </nav>
-
-    <!-- ===== 首页 ===== -->
-    <section class="view active" id="view-home">
-      <div class="hero home-hello">
-        <h2>hello！</h2>
-        <p>欢迎来到我的 GitHub Pages 静态主页。页面没有后端、没有数据库，所有交互都在浏览器本地运行。</p>
-      </div>
-
-      <div>
-        <div class="stat-row">
-          <div class="stat"><b>2</b><span>台主要设备</span></div>
-          <div class="stat"><b>10</b><span>个站内视图</span></div>
-          <div class="stat"><b>0</b><span>后端服务</span></div>
-          <div class="stat"><b id="visitCount">0</b><span>本机浏览次数</span></div>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <h3>设备清单</h3>
-            <p>记录两台电脑、手机 Termux 环境和当前网络条件，包括内存、显卡、系统与用途。</p>
-            <a href="#/devices">查看设备 →</a>
-          </div>
-          <div class="card">
-            <h3>技术实验</h3>
-            <p>Termux/proot、内网穿透、本地 AI 尝试、GitHub Pages 和下载校验习惯。</p>
-            <a href="#/tech">查看实验 →</a>
-          </div>
-          <div class="card">
-            <h3>学习笔记</h3>
-            <p>语文、数学、英语、道法、生物等科目内容占位，后续可以持续补充错题和作文。</p>
-            <a href="#/notes">查看笔记 →</a>
-          </div>
-          <div class="card">
-            <h3>历史网站</h3>
-            <p>本会话核验过的 GitHub、钛盘、工具下载、MC、镜像源与视频站点，按使用程度分类记录。</p>
-            <a href="#/sites">查看清单 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 关于我 ===== -->
-    <section class="view" id="view-about">
-      <h2 class="section-title">关于我</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>自我介绍</h3>
-          <p>我在读七年级，平时对电脑、命令行、手机终端和 Minecraft 服务端配置感兴趣。喜欢自己搭环境、排查网络连通性，也会把常用工具尽量从官方渠道下载并核对哈希。</p>
-          <p>这个站点只做静态展示，不收集访问者数据，也没有登录、留言或上传功能。</p>
-        </div>
-        <div class="card">
-          <h3>我关注的方向</h3>
-          <ul>
-            <li>本地 AI 部署与各家模型免费额度的官方渠道核验</li>
-            <li>Termux/proot Ubuntu 下的命令行工具与后台守护进程</li>
-            <li>内网穿透、静态演示页和临时文件分享方案</li>
-            <li>Minecraft 原版 Java 与 Paper 服务端性能、模组兼容性</li>
-            <li>Git、GitHub Pages、单文件 HTML/CSS/JS 页面</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>使用工具时的习惯</h3>
-          <ul>
-            <li>优先官网或官方直链，不随便点第三方中转下载</li>
-            <li>核对 SHA-256 等哈希，确认文件完整再运行</li>
-            <li>偏好便携绿色版，避免捆绑注册表和额外组件</li>
-            <li>不使用破解激活工具、第三方网盘解析或不可核验的“白嫖”插件</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 设备清单 ===== -->
-    <section class="view" id="view-devices">
-      <h2 class="section-title">设备清单</h2>
-      <table>
-        <thead>
-          <tr><th>设备</th><th>系统 / 配置</th><th>主要用途</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>惠普台式机</td>
-            <td>Windows 10 64 位；4 GB 内存；无独立显卡，Intel UHD 630 核显。</td>
-            <td>轻量文档、脚本和低负载测试；不适合大型编译或独显渲染。</td>
-          </tr>
-          <tr>
-            <td>联想拯救者 81Q5（Legion Y7000P 2019 / Y545 同款）</td>
-            <td>Windows 11；16 GB 内存；GTX 1660 Ti；约 1 TB NVMe 磁盘。</td>
-            <td>游戏、编译/服务端测试、性能优化和日常主力操作。</td>
-          </tr>
-          <tr>
-            <td>手机 + Termux</td>
-            <td>Android；Termux 内运行 proot Ubuntu 24.04 arm64；命令行 CLI 与后台 daemon。</td>
-            <td>跑轻量守护进程、文件同步/加速节点、终端命令练习。</td>
-          </tr>
-          <tr>
-            <td>网络环境</td>
-            <td>中国移动宽带；调试过 frp、hibb 等穿透方案；IPv6 出站可通。</td>
-            <td>排查内网穿透入站连通性，区分出站正常与入站未调通。</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="note" style="margin-top:16px">具体磁盘占用、温度和后台进程以各设备本机状态为准，这里只记录长期环境配置。</p>
-    </section>
-
-    <!-- ===== 技术实验 ===== -->
-    <section class="view" id="view-tech">
-      <h2 class="section-title">技术实验</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Termux / proot Ubuntu</h3>
-          <p>在手机 Termux 里用 proot 安装 Ubuntu arm64 根文件系统，再安装命令行工具和后台守护进程。常用目录、缓存目录和日志都在 proot 环境内维护。</p>
-        </div>
-        <div class="card">
-          <h3>内网穿透</h3>
-          <p>调试 frp、hibb 等方案时，重点区分出站连接正常和入站访问不通；端口转发、节点线路和防火墙逐项核对。</p>
-        </div>
-        <div class="card">
-          <h3>本地 AI 与模型接入</h3>
-          <p>倾向先找官方渠道或明确可核验的免费额度；第三方插件、镜像和“白嫖”工具会先确认是否真实存在、是否有官方入口。</p>
-        </div>
-        <div class="card">
-          <h3>静态网页</h3>
-          <p>使用单文件 HTML、内联 CSS 和原生 JavaScript；不引入构建工具。GitHub Pages 只托管现成静态文件，不能跑后端程序或数据库。</p>
-        </div>
-        <div class="card">
-          <h3>下载与校验</h3>
-          <p>安装包优先官方直链，保存后核对 SHA-256；便携工具优先绿色版，避免多余注册表写入和捆绑组件。</p>
-        </div>
-        <div class="card">
-          <h3>命令行与后台服务</h3>
-          <p>熟悉 CLI 的登录、状态、暂停/恢复、限速、日志和 daemon 管理；后台进程在会话退出后由守护进程保持。</p>
-        </div>
-      </div>
-
-      <h3 class="section-title">常见疑问</h3>
-      <details>
-        <summary>GitHub Pages 能跑后端程序吗？</summary>
-        <p>不能。它只把仓库里的 HTML/CSS/JS 发给浏览器，没有 Node、PHP、Python 运行环境，也没有可写数据库。</p>
-      </details>
-      <details>
-        <summary>页面上的浏览计数是服务器统计吗？</summary>
-        <p>不是。计数存在当前浏览器 localStorage 里，换浏览器或清除数据后会重置。</p>
-      </details>
-      <details>
-        <summary>可以在这个网站上传文件吗？</summary>
-        <p>不能。网页没有接收上传、落盘和生成链接的后端接口；文件要先放到仓库、Release 或第三方存储，再由页面提供静态链接。</p>
-      </details>
-    </section>
-
-    <!-- ===== Minecraft ===== -->
-    <section class="view" id="view-mc">
-      <h2 class="section-title">Minecraft</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>当前环境</h3>
-          <ul>
-            <li>原版 Java 版单人模式</li>
-            <li>Paper 服务端配置与参数调试</li>
-            <li>关注启动器兼容性、JVM 参数、内存分配和启动占用</li>
-            <li>区分优化类、辅助类和物品/实体类模组</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>调试关注点</h3>
-          <ul>
-            <li>服务端配置文件和参数名称以官方文档为准</li>
-            <li>模组版本要和游戏版本、加载器匹配</li>
-            <li>多人服务器使用辅助模组需有 OP 权限并经服主允许</li>
-            <li>不使用也不推荐地图类模组</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>备注</h3>
-          <p>服务端性能、模组兼容性和报错原因需要结合实际日志判断；页面上只记录长期关注方向，不代替具体报错排查。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 网盘与加速 ===== -->
-    <section class="view" id="view-files">
-      <h2 class="section-title">网盘与加速</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>千星计划（P2P 互助加速）</h3>
-          <p>节点加入互助网络后，缓存热门文件并帮其他用户下载。预热自己的缓存不计星光；其他用户通过本节点下载产生的互助上传才计入。</p>
-        </div>
-        <div class="card">
-          <h3>计算规则</h3>
-          <ul>
-            <li>1 星光 = 1 GiB 加速额度</li>
-            <li>同账号、同网络内的传输不计互助收益</li>
-            <li>缓存占用本地磁盘，分享占用上行带宽</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>常用 CLI 操作</h3>
-          <ul>
-            <li>查看状态：status</li>
-            <li>加入 / 退出：join / leave</li>
-            <li>暂停 / 恢复：pause / resume</li>
-            <li>限速、查看日志、后台 daemon 管理</li>
-          </ul>
-        </div>
-      </div>
-      <p class="note" style="margin-top:16px">当前节点的上传量、缓存占用和星光余额以官方网页面板与本机 CLI status 为准；本站不保存账号密钥或令牌。</p>
-    </section>
-
-    <!-- ===== 学习笔记 ===== -->
-    <section class="view" id="view-notes">
-      <h2 class="section-title">学习笔记</h2>
-      <div class="grid">
-        <div class="card"><h3>语文</h3><p>文言文翻译、主旨启示、作文和书籍介绍持续补充；已整理过《狼》《杞人忧天》等篇目。</p></div>
-        <div class="card"><h3>数学</h3><p>错题整理、公式推导和选项逐项分析，后续可按章节补充。</p></div>
-        <div class="card"><h3>英语</h3><p>词汇、阅读和习题解析占位，可后续补充课文与短语。</p></div>
-        <div class="card"><h3>道德与法治</h3><p>知识点和材料题要点占位，按课堂内容整理。</p></div>
-        <div class="card"><h3>生物</h3><p>章节概念、实验和错题占位，结合课本补充。</p></div>
-        <div class="card"><h3>写作练习</h3><p>400 字书籍介绍、朋友圈文案、简笔画配图和启示类答案，可继续扩充。</p></div>
-      </div>
-      <p class="note" style="margin-top:16px">这里是静态目录，后续新增条目直接修改 HTML 再提交推送即可。</p>
-    </section>
-
-    <!-- ===== 项目归档 ===== -->
-    <section class="view" id="view-projects">
-      <h2 class="section-title">项目归档</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>GitHub Pages 个人主页 <span class="badge green">已上线</span></h3>
-          <p>单文件 HTML/CSS/JS，哈希路由切换多个视图，支持深色模式和本机浏览计数。</p>
-        </div>
-        <div class="card">
-          <h3>钛盘千星节点 <span class="badge blue">进行中</span></h3>
-          <p>CLI 后台 daemon 缓存热门文件，查看状态、暂停恢复和限速；收益以互助上传为准。</p>
-        </div>
-        <div class="card">
-          <h3>MC Paper 服务端调试 <span class="badge orange">实验中</span></h3>
-          <p>核对服务端配置项、版本兼容性、JVM/内存参数和模组分类。</p>
-        </div>
-        <div class="card">
-          <h3>Termux 工具链 <span class="badge blue">进行中</span></h3>
-          <p>proot Ubuntu 环境内安装 CLI、后台服务和缓存目录，排查登录与连通性问题。</p>
-        </div>
-        <div class="card">
-          <h3>内网穿透实验 <span class="badge orange">实验中</span></h3>
-          <p>对比 frp、hibb 等方案，区分出站正常与入站未通，核对端口和节点线路。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 历史网站 ===== -->
-    <section class="view" id="view-sites">
-      <h2 class="section-title">历史网站</h2>
-      <p class="note">以下只整理本会话轨迹中出现过、且有工具访问/下载/登录操作，或本人贴出链接、命令的网站；设备浏览器完整历史、收藏夹和下载记录不在可核验范围。原始 Markdown 清单：<a href="sites-history.md" target="_blank" rel="noopener">sites-history.md</a>。</p>
-
-      <h3 style="margin:22px 0 10px">GitHub 生态</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://github.com" target="_blank" rel="noopener">github.com</a></td><td>登录、密码重置、个人仓库、浏览他人仓库与搜索</td><td>已浏览器操作</td></tr>
-          <tr><td><a href="https://api.github.com" target="_blank" rel="noopener">api.github.com</a></td><td>仓库信息查询、仓库搜索、Pages 构建状态</td><td>已 API 调用</td></tr>
-          <tr><td><a href="https://docs.github.com" target="_blank" rel="noopener">docs.github.com</a></td><td>GitHub Pages 官方文档</td><td>已抓取</td></tr>
-          <tr><td><a href="https://raw.githubusercontent.com" target="_blank" rel="noopener">raw.githubusercontent.com</a></td><td>读取 termux/proot-distro 配置</td><td>已抓取</td></tr>
-          <tr><td><a href="https://www.githubstatus.com" target="_blank" rel="noopener">githubstatus.com</a></td><td>GitHub 状态页</td><td>已抓取</td></tr>
-          <tr><td><a href="https://zhaozichengmc.github.io" target="_blank" rel="noopener">zhaozichengmc.github.io</a></td><td>自己的 GitHub Pages 个人主页</td><td>已上线</td></tr>
-          <tr><td><a href="https://web.archive.org" target="_blank" rel="noopener">web.archive.org</a></td><td>查阅 GitHub New 页面存档</td><td>已抓取</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">钛盘 / TMPLINK（网盘与千星计划）</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://www.ttttt.link" target="_blank" rel="noopener">ttttt.link</a></td><td>官网、登录后台、文件页、CLI 授权、加速/直链/MCP 设置页</td><td>已浏览器操作 + 命令调用</td></tr>
-          <tr><td><a href="https://ca-v2.cntmp.link" target="_blank" rel="noopener">ca-v2.cntmp.link</a></td><td>工具箱 RAR 文件下载直链</td><td>命令下载</td></tr>
-          <tr><td><a href="https://public.5t-cdn.com" target="_blank" rel="noopener">public.5t-cdn.com</a></td><td>安装脚本、CLI 二进制、SHA-256、Windows 客户端、Docker 镜像清单</td><td>命令抓取与核验</td></tr>
-          <tr><td><a href="https://tmp-api.vx-cdn.com" target="_blank" rel="noopener">tmp-api.vx-cdn.com</a></td><td>直链 API / Streamable HTTP MCP 端点</td><td>命令调用</td></tr>
-          <tr><td><a href="https://tmp-cli.vx-cdn.com" target="_blank" rel="noopener">tmp-cli.vx-cdn.com</a></td><td>CLI 下载页</td><td>已抓取</td></tr>
-          <tr><td><a href="https://www.tfile.app" target="_blank" rel="noopener">tfile.app</a></td><td>Docker 镜像使用页面</td><td>已抓取</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">邮箱与云服务 API</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://outlook.live.com" target="_blank" rel="noopener">outlook.live.com</a></td><td>微软邮箱收件（SourceForge 下载邮件）</td><td>贴出邮件链接</td></tr>
-          <tr><td><a href="https://console.volcengine.com" target="_blank" rel="noopener">console.volcengine.com</a></td><td>火山方舟 API Key 控制台链接</td><td>贴出链接</td></tr>
-          <tr><td><a href="https://docs.volcengine.com" target="_blank" rel="noopener">docs.volcengine.com</a></td><td>方舟 API Key 管理文档</td><td>检索材料出现</td></tr>
-          <tr><td><a href="https://ark.cn-beijing.volces.com" target="_blank" rel="noopener">ark.cn-beijing.volces.com</a></td><td>方舟 OpenAPI 基址（配置说明用）</td><td>对话材料出现</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">硬件工具与下载站</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://crystalmark.info" target="_blank" rel="noopener">crystalmark.info</a></td><td>CrystalDiskInfo 官网、下载页与产品跳转</td><td>已浏览器操作 + 抓取</td></tr>
-          <tr><td><a href="https://sourceforge.net" target="_blank" rel="noopener">sourceforge.net</a></td><td>CrystalDiskInfo 9.9.6 项目文件页与邮件下载链接</td><td>已浏览器操作 + 抓取</td></tr>
-          <tr><td><a href="https://downloads.sourceforge.net" target="_blank" rel="noopener">downloads.sourceforge.net</a></td><td>CrystalDiskInfo exe/zip 下载直链</td><td>命令下载</td></tr>
-          <tr><td><a href="https://7-zip.org" target="_blank" rel="noopener">7-zip.org</a></td><td>7-Zip Linux 各架构压缩包链接</td><td>贴出链接</td></tr>
-          <tr><td><a href="https://tbtool.cn" target="_blank" rel="noopener">tbtool.cn</a></td><td>图吧工具箱官网及下载页</td><td>已抓取</td></tr>
-          <tr><td><a href="https://tualatin.club" target="_blank" rel="noopener">tualatin.club</a> / <a href="https://apac.tualatin.club" target="_blank" rel="noopener">apac.tualatin.club</a></td><td>图吧工具箱相关站点与 exe 直链</td><td>命令访问/下载</td></tr>
-          <tr><td>gzi-download.weiyun.com</td><td>微云存储的图吧工具箱 exe 直链</td><td>命令下载</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">Minecraft 相关</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://www.mcmod.cn" target="_blank" rel="noopener">mcmod.cn</a></td><td>整合包页面查询</td><td>已抓取</td></tr>
-          <tr><td><a href="https://modrinth.com" target="_blank" rel="noopener">modrinth.com</a></td><td>检索模组</td><td>已抓取</td></tr>
-          <tr><td><a href="https://www.curseforge.com" target="_blank" rel="noopener">curseforge.com</a></td><td>检索模组</td><td>已抓取</td></tr>
-          <tr><td><a href="https://patch.ali213.net" target="_blank" rel="noopener">patch.ali213.net</a></td><td>游侠补丁页</td><td>已抓取</td></tr>
-          <tr><td>GitHub API 仓库</td><td>HMCL、PCL2-CE、PrismLauncher 等启动器仓库信息查询</td><td>已 API 调用</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">系统镜像与包源</h3>
-      <div class="grid">
-        <div class="card"><h3>Ubuntu / Debian</h3><ul><li>ports.ubuntu.com</li><li>archive.ubuntu.com</li><li>cdimage.ubuntu.com</li><li>ftp.debian.org</li></ul></div>
-        <div class="card"><h3>国内镜像</h3><ul><li>mirrors.ustc.edu.cn</li><li>mirrors.aliyun.com</li><li>mirror.sysu.edu.cn</li><li>ISCAS、SAU、SDU、CERNET、CQUPT、SUSTech 等 Termux 镜像</li></ul></div>
-      </div>
-
-      <h3 style="margin:22px 0 10px">视频与社区</h3>
-      <table>
-        <thead><tr><th>域名</th><th>用途</th><th>核验状态</th></tr></thead>
-        <tbody>
-          <tr><td>iesdouyin.com / douyin.com</td><td>抖音分享视频页面</td><td>已抓取/命令访问</td></tr>
-          <tr><td>v26-web.douyinvod.com</td><td>抖音视频 MP4 CDN 直链</td><td>命令下载</td></tr>
-          <tr><td><a href="https://m.bilibili.com" target="_blank" rel="noopener">m.bilibili.com</a></td><td>B 站视频页面</td><td>已抓取</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin:22px 0 10px">本机 / 本地服务地址</h3>
-      <p class="note">127.0.0.1:11434（Ollama）；127.0.0.1:8000 / :1234 / :3080 / :8081；localhost:8080 / :8081；127.0.0.1:8118；httpbin.org POST 测试。这些不是公网网站。</p>
-
-      <h3 style="margin:22px 0 10px">贴过链接或提到的网盘 / 搜索入口</h3>
-      <table>
-        <thead><tr><th>域名</th><th>备注</th></tr></thead>
-        <tbody>
-          <tr><td>pan.baidu.com</td><td>百度网盘分享链接；下载限速约 80 KB/s</td></tr>
-          <tr><td>pan.quark.cn</td><td>夸克网盘分享链接</td></tr>
-          <tr><td>pan.xunlei.com</td><td>迅雷网盘分享链接</td></tr>
-          <tr><td>pan.guangyapan.com</td><td>广网盘分享链接</td></tr>
-          <tr><td>bing.com / baidu.com</td><td>搜索与 ping 延迟对比</td></tr>
-          <tr><td>tmp.link</td><td>钛盘旧域名/国内加速版称呼；与当前 tttttt.link 的对应关系未实测</td></tr>
-        </tbody>
-      </table>
-
-      <details>
-        <summary>检索中出现、未确认本人使用（第三方下载站 / 博客 / 论坛 / 电商等）</summary>
-        <p>联想、惠普支持子站；HWiNFO、AIDA64、TechPowerUp 等工具站；DeepSeek/本地部署博客；V2EX、NGA、卡饭、Chiphell、CSDN、掘金、SegmentFault 等论坛；1688、京东、Walmart、Newegg 等电商站；以及多个自部署临时文件分享项目，仅出现在搜索结果中，未确认本人登录或下载。</p>
-      </details>
-    </section>
-
-    <!-- ===== 链接 ===== -->
-    <section class="view" id="view-links">
-      <h2 class="section-title">链接与联系</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>GitHub</h3>
-          <p>代码仓库与 Pages 主页：<a href="https://github.com/zhaozichengmc" target="_blank" rel="noopener">github.com/zhaozichengmc</a></p>
-        </div>
-        <div class="card">
-          <h3>联系说明</h3>
-          <p>本站没有留言板、表单或后端接口；如需联系，可从 GitHub 资料获取公开联系方式。</p>
-        </div>
-        <div class="card">
-          <h3>站点说明</h3>
-          <p>纯静态页面，不收集访问者数据；所有交互脚本在浏览器本地运行。</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 zhaozichengmc · 托管于 GitHub Pages · 无后端 · 无数据库 · 页面内容后续可在仓库中继续补充。
-    </footer>
+  <div class="top-actions">
+    <button id="themeBtn" type="button">切换深色</button>
   </div>
-
+  <main>
+    <h1>hello！</h1>
+    <p>欢迎来到我的静态主页。</p>
+    <a class="enter-btn" href="https://zhaozichengmc.github.io/personal-site/">进入个人网站</a>
+  </main>
   <script>
-    // 哈希路由
-    const views = {
-      '/home': 'view-home',
-      '/about': 'view-about',
-      '/devices': 'view-devices',
-      '/tech': 'view-tech',
-      '/mc': 'view-mc',
-      '/files': 'view-files',
-      '/notes': 'view-notes',
-      '/projects': 'view-projects',
-      '/sites': 'view-sites',
-      '/links': 'view-links'
-    };
-    const navButtons = document.querySelectorAll('#nav button');
-
-    function route() {
-      let hash = location.hash.replace('#', '') || '/home';
-      if (!views[hash]) hash = '/home';
-      Object.values(views).forEach(id => document.getElementById(id).classList.remove('active'));
-      document.getElementById(views[hash]).classList.add('active');
-      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.hash === hash));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    navButtons.forEach(btn => btn.addEventListener('click', () => {
-      location.hash = btn.dataset.hash;
-    }));
-    window.addEventListener('hashchange', route);
-    route();
-
-    // 实时时钟
-    function tick() {
-      document.getElementById('clock').textContent = new Date().toLocaleTimeString('zh-CN');
-    }
-    tick();
-    setInterval(tick, 1000);
-
-    // 本机浏览计数
-    const visitKey = 'gh-pages-visits';
-    const visits = Number(localStorage.getItem(visitKey) || '0') + 1;
-    localStorage.setItem(visitKey, String(visits));
-    document.getElementById('visitCount').textContent = visits;
-
-    // 深色模式
     const themeBtn = document.getElementById('themeBtn');
     function applyTheme(dark) {
       document.documentElement.dataset.theme = dark ? 'dark' : '';
       themeBtn.textContent = dark ? '切换浅色' : '切换深色';
-      localStorage.setItem('gh-pages-theme', dark ? 'dark' : 'light');
+      localStorage.setItem('gh-home-theme', dark ? 'dark' : 'light');
     }
-    applyTheme(localStorage.getItem('gh-pages-theme') === 'dark');
-    themeBtn.addEventListener('click', () => {
-      applyTheme(document.documentElement.dataset.theme !== 'dark');
-    });
+    applyTheme(localStorage.getItem('gh-home-theme') === 'dark');
+    themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme !== 'dark'));
   </script>
 </body>
 </html>
