@@ -93,6 +93,7 @@
     <p class="lead">欢迎访问这个静态主页。页面只在浏览器本地完成交互，不收集访客信息。</p>
     <p class="date-line" id="solarLine"></p>
     <p class="date-line" id="lunarLine"></p>
+    <p class="date-line" id="holidayLine"></p>
 
     <div class="actions">
       <a class="enter-btn" href="personal-site/">进入个人网站</a>
@@ -132,9 +133,27 @@
     const datePill = document.getElementById('datePill');
     const solarLine = document.getElementById('solarLine');
     const lunarLine = document.getElementById('lunarLine');
+    const holidayLine = document.getElementById('holidayLine');
 
     const solarFmt = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'long' });
     const lunarFmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const solarFestivals = [
+      { m: 1, d: 1, name: '元旦' },
+      { m: 3, d: 8, name: '妇女节' },
+      { m: 5, d: 1, name: '劳动节' },
+      { m: 5, d: 4, name: '青年节' },
+      { m: 6, d: 1, name: '儿童节' },
+      { m: 10, d: 1, name: '国庆节' }
+    ];
+    const lunarFestivals = [
+      { m: '正月', d: 1, name: '春节' },
+      { m: '正月', d: 15, name: '元宵节' },
+      { m: '五月', d: 5, name: '端午节' },
+      { m: '七月', d: 7, name: '七夕' },
+      { m: '八月', d: 15, name: '中秋节' },
+      { m: '九月', d: 9, name: '重阳节' }
+    ];
 
     function formatParts(fmt, date) {
       const out = {};
@@ -151,6 +170,34 @@
       const r = (day - 1) % 10;
       return tens[q] + nums[r];
     }
+    function dayStart(date) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+    function nextSolarFestival(f, now) {
+      let year = now.getFullYear();
+      let date = new Date(year, f.m - 1, f.d);
+      if (dayStart(date) < dayStart(now)) {
+        year += 1;
+        date = new Date(year, f.m - 1, f.d);
+      }
+      return { name: f.name, date, days: Math.round((dayStart(date) - dayStart(now)) / 86400000) };
+    }
+    function nextLunarFestival(f, now) {
+      for (let i = 0; i <= 390; i += 1) {
+        const date = new Date(now);
+        date.setDate(now.getDate() + i);
+        const lunar = formatParts(lunarFmt, date);
+        if (lunar.month === f.m && lunar.day === String(f.d)) {
+          return { name: f.name, date, days: i };
+        }
+      }
+      return null;
+    }
+    function formatShortDate(date) {
+      return `${date.getMonth() + 1}月${date.getDate()}日`;
+    }
 
     function tick() {
       const now = new Date();
@@ -158,8 +205,26 @@
       const solar = formatParts(solarFmt, now);
       datePill.textContent = `${solar.year}年${solar.month}月${solar.day}日`;
       solarLine.innerHTML = `阳历：<strong>${solar.year}年${solar.month}月${solar.day}日 ${solar.weekday}</strong>`;
+
       const lunar = formatParts(lunarFmt, now);
-      lunarLine.innerHTML = `阴历：<strong>${lunar.relatedYear}${lunar.yearName}年${lunar.month}${lunarDayName(Number(lunar.day))}</strong>`;
+      const lunarYear = lunar.year || `${lunar.relatedYear || ''}${lunar.yearName || ''}年`;
+      lunarLine.innerHTML = `阴历：<strong>${lunarYear}${lunar.month}${lunarDayName(Number(lunar.day))}</strong>`;
+
+      const todaySolar = solarFestivals.find(f => f.m === now.getMonth() + 1 && f.d === now.getDate());
+      const todayLunar = lunarFestivals.find(f => lunar.month === f.m && lunar.day === String(f.d));
+      const todayFestival = todaySolar || todayLunar;
+
+      if (todayFestival) {
+        holidayLine.innerHTML = `节日：<strong>今天是 ${todayFestival.name}</strong>`;
+      } else {
+        const upcoming = [
+          ...solarFestivals.map(f => nextSolarFestival(f, now)),
+          ...lunarFestivals.map(f => nextLunarFestival(f, now)).filter(Boolean)
+        ].sort((a, b) => a.days - b.days)[0];
+        if (upcoming) {
+          holidayLine.innerHTML = `节日：<strong>距离 ${upcoming.name} 还有 ${upcoming.days} 天</strong>（${formatShortDate(upcoming.date)}）`;
+        }
+      }
     }
     tick();
     setInterval(tick, 1000);
