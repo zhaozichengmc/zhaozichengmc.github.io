@@ -421,7 +421,8 @@
         const holiday = calendarSolarHolidays[solarKey] || calendarLunarHolidays[lunarKey] || '';
         const cell = document.createElement('span');
         cell.className = 'cal-day';
-        cell.innerHTML = `<span class="num">${day}</span><span class="cal-lunar">${lunarText}</span>${holiday ? `<span class="cal-holiday">${holiday}</span>` : ''}`;
+        const lunarCell = holiday ? '' : `<span class="cal-lunar">${lunarText}</span>`;
+        cell.innerHTML = `<span class="num">${day}</span>${lunarCell}${holiday ? `<span class="cal-holiday">${holiday}</span>` : ''}`;
         if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) cell.classList.add('today');
         calBody.appendChild(cell);
       }
