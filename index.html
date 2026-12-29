@@ -51,7 +51,9 @@
       padding: 88px 20px 64px;
     }
     h1 { font-size: clamp(40px, 9vw, 64px); margin: 0 0 14px; }
-    .lead { color: var(--muted); max-width: 560px; margin: 0 0 28px; }
+    .lead { color: var(--muted); max-width: 560px; margin: 0 0 18px; }
+    .date-line { color: var(--muted); margin: 0 0 8px; }
+    .date-line strong { color: var(--text); font-weight: 600; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .enter-btn {
       display: inline-block; background: var(--primary); color: #fff;
@@ -81,6 +83,7 @@
 </head>
 <body>
   <div class="topbar">
+    <span class="pill" id="datePill">--年--月--日</span>
     <span class="pill" id="clock">--:--:--</span>
     <button id="themeBtn" type="button">切换深色</button>
   </div>
@@ -88,6 +91,8 @@
   <main>
     <h1>hello！</h1>
     <p class="lead">欢迎访问这个静态主页。页面只在浏览器本地完成交互，不收集访客信息。</p>
+    <p class="date-line" id="solarLine"></p>
+    <p class="date-line" id="lunarLine"></p>
 
     <div class="actions">
       <a class="enter-btn" href="personal-site/">进入个人网站</a>
@@ -124,8 +129,37 @@
     themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme !== 'dark'));
 
     const clock = document.getElementById('clock');
+    const datePill = document.getElementById('datePill');
+    const solarLine = document.getElementById('solarLine');
+    const lunarLine = document.getElementById('lunarLine');
+
+    const solarFmt = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'long' });
+    const lunarFmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function formatParts(fmt, date) {
+      const out = {};
+      for (const part of fmt.formatToParts(date)) out[part.type] = part.value;
+      return out;
+    }
+    function lunarDayName(day) {
+      if (day === 10) return '初十';
+      if (day === 20) return '二十';
+      if (day === 30) return '三十';
+      const tens = ['初', '十', '廿', '三十'];
+      const nums = '一二三四五六七八九十';
+      const q = Math.floor((day - 1) / 10);
+      const r = (day - 1) % 10;
+      return tens[q] + nums[r];
+    }
+
     function tick() {
-      clock.textContent = new Date().toLocaleTimeString('zh-CN');
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString('zh-CN');
+      const solar = formatParts(solarFmt, now);
+      datePill.textContent = `${solar.year}年${solar.month}月${solar.day}日`;
+      solarLine.innerHTML = `阳历：<strong>${solar.year}年${solar.month}月${solar.day}日 ${solar.weekday}</strong>`;
+      const lunar = formatParts(lunarFmt, now);
+      lunarLine.innerHTML = `阴历：<strong>${lunar.relatedYear}${lunar.yearName}年${lunar.month}${lunarDayName(Number(lunar.day))}</strong>`;
     }
     tick();
     setInterval(tick, 1000);
